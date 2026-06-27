@@ -1,0 +1,121 @@
+/* === 博客 CSS 变量 === */
+:root {
+  --blog-bg: #f5f7fa;
+  --blog-card: #ffffff;
+  --blog-text: #303133;
+  --blog-text2: #606266;
+  --blog-text3: #909399;
+  --blog-border: #e4e7ed;
+  --blog-border-light: #ebeef5;
+  --blog-hover: #f5f7fa;
+  --accent: #7c3aed;
+  --accent-light: #a78bfa;
+  --accent-dark: #6d28d9;
+  --accent-rgb: 124,58,237;
+  --accent-light-rgb: 167,139,250;
+  --accent-dark-rgb: 109,40,217;
+  --accent-bg-light: #f5f3ff;
+  --blog-serif: 'Noto Serif SC', Georgia, 'Times New Roman', serif;
+  --blog-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  overflow-y: scroll;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--blog-bg);
+  color: var(--blog-text);
+  font-family: var(--blog-sans);
+  line-height: 1.6;
+}
+
+a { color: var(--accent); text-decoration: none; }
+img { max-width: 100%; height: auto; }
+table { max-width: 100%; display: block; overflow-x: auto; }
+pre, code { white-space: pre-wrap; word-break: break-all; }
+/* 文章正文代码块（Markdown + TinyMCE 通用） */
+.article-body pre {
+  white-space: pre; word-break: normal; overflow-x: auto;
+  background: var(--blog-hover); border: 1px solid var(--blog-border-light);
+  padding: 16px 18px; border-radius: 6px; font-size: 13px; line-height: 1.7; margin: 16px 0;
+}
+.article-body pre code { background: transparent; padding: 0; font-size: 13px; color: var(--blog-text); white-space: pre; word-break: normal; }
+.article-body :not(pre) > code {
+  background: var(--blog-hover); padding: 2px 6px; border-radius: 4px;
+  font-size: 13px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--accent);
+}
+.article-body img { max-width: 100%; border-radius: 6px; margin: 12px 0; }
+/* 代码块复制按钮 */
+.article-body pre { position: relative; }
+.article-body pre .copy-btn {
+  position: absolute; top: 8px; right: 8px;
+  background: rgba(0,0,0,0.06); border: none; border-radius: 4px;
+  padding: 2px 8px; font-size: 12px; color: #666; cursor: pointer;
+  opacity: 0; transition: opacity .15s;
+}
+.article-body pre:hover .copy-btn { opacity: 1; }
+.article-body pre .copy-btn:hover { background: rgba(0,0,0,0.12); }
+html.dark .article-body pre .copy-btn { background: rgba(255,255,255,0.08); color: #999; }
+html.dark .article-body pre .copy-btn:hover { background: rgba(255,255,255,0.15); }
+html.dark .article-body pre { background: #282c34; border-color: #3e4451; }
+html.dark .article-body pre code { color: #abb2bf; }
+html.dark .article-body :not(pre) > code { background: #2c313a; color: #abb2bf; }
+/* 深色模式 highlight.js 配色 (atom-one-dark) */
+html.dark .article-body .hljs { color: #abb2bf; background: #282c34; }
+html.dark .article-body .hljs-keyword { color: #c678dd; }
+html.dark .article-body .hljs-string { color: #98c379; }
+html.dark .article-body .hljs-comment { color: #5c6370; font-style: italic; }
+html.dark .article-body .hljs-number { color: #d19a66; }
+html.dark .article-body .hljs-title { color: #61afef; }
+html.dark .article-body .hljs-built_in { color: #e5c07b; }
+html.dark .article-body .hljs-attr { color: #d19a66; }
+html.dark .article-body .hljs-selector-tag { color: #c678dd; }
+html.dark .article-body .hljs-type { color: #e5c07b; }
+html.dark .article-body .hljs-section { color: #61afef; }
+html.dark .article-body .hljs-literal { color: #d19a66; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c0c4cc; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #909399; }
+::selection { background: #303133; color: #fff; }
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 主题色应用 */
+.search-input:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-bg-light) !important; }
+.n-pagination .n-pagination-item--active { background: var(--accent) !important; border-color: var(--accent) !important; }
+.comment-submit:hover { background: var(--accent-dark) !important; }
+.site-title:hover { color: var(--accent) !important; }
+.hero-title { color: #fff; }
+
+/* ===== 移动端全局适配 ===== */
+@media (max-width: 640px) {
+  html { font-size: 15px; }
+  body { line-height: 1.5; }
+}
+
+/* 侧边栏响应式 */
+@media (max-width: 960px) {
+  .sidebar { width: 100% !important; position: static !important; margin-top: 20px; }
+  .sidebar .side-card { margin-bottom: 12px; }
+}
+@media (max-width: 640px) {
+  body { min-width: auto; }
+  #app { min-width: auto; overflow-x: hidden; }
+}
